@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SightlineC9 — VALORANT scouting</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark">S9</span>
+    <div>
+      <h1>SightlineC9</h1>
+      <p>Utility placement and Operator timing for VALORANT scouting</p>
+    </div>
+  </div>
+  <p class="note">Hackathon preview. Figures come from official GRID match data for the Cloud9 x JetBrains event and are shown as aggregates only.</p>
+</header>
+
+<section class="controls" aria-label="Filters">
+  <label>Team
+    <select id="team"></select>
+  </label>
+  <label>Map
+    <select id="map"></select>
+  </label>
+  <div class="seg" role="group" aria-label="Side">
+    <button type="button" data-side="attacker">Attack</button>
+    <button type="button" data-side="defender" class="on">Defense</button>
+  </div>
+  <div class="seg" role="group" aria-label="Layer">
+    <button type="button" data-layer="utility" class="on">Utility</button>
+    <button type="button" data-layer="operator">Operator</button>
+  </div>
+  <label id="abilityWrap">Ability
+    <select id="ability"></select>
+  </label>
+  <label>Round time
+    <select id="bucket">
+      <option value="all">All moments</option>
+      <option value="buy">Before barrier drop</option>
+      <option value="0-20">0–20s</option>
+      <option value="20-40">20–40s</option>
+      <option value="40-60">40–60s</option>
+      <option value="60+">60s+</option>
+      <option value="post-plant">After spike plant</option>
+    </select>
+  </label>
+  <label class="check" id="raysWrap"><input type="checkbox" id="rays" checked> Show aim direction</label>
+</section>
+
+<section class="coaching" id="coaching" aria-label="Coaching brief">
+  <div class="coach-head">
+    <div>
+      <h2 id="coachTitle">Coaching brief</h2>
+      <p id="coachContext" class="sample"></p>
+    </div>
+    <div class="coach-actions">
+      <label>Scouting mode
+        <select id="scoutMode">
+          <option value="opponent">Scout selected team</option>
+          <option value="Cloud9">Self-scout Cloud9</option>
+          <option value="Cloud9 GC">Self-scout Cloud9 GC</option>
+        </select>
+      </label>
+      <button type="button" id="exportBrief" class="action primary">Download brief</button>
+      <button type="button" id="copyBrief" class="action">Copy as text</button>
+    </div>
+  </div>
+  <div id="coachCards" class="coach-cards"></div>
+  <details class="sample"><summary>How to read this brief</summary><p id="coachNote" class="sample">The brief reviews all abilities and Operator kills for the selected team, map, side and round time. Locations are approximate names near the player's position; utility locations are where the player cast the ability, not where it landed. Suggestions are starting points for review.</p></details>
+  <p id="exportStatus" class="sample" role="status" aria-live="polite"></p>
+</section>
+
+<main>
+  <section class="stage">
+    <canvas id="mapCanvas" width="900" height="900" aria-label="Minimap"></canvas>
+    <p id="legend" class="legend"></p>
+  </section>
+  <aside>
+    <h2 id="headline">Loading…</h2>
+    <ul id="takeaways"></ul>
+    <h3>Round-time split</h3>
+    <div id="buckets" class="bars"></div>
+    <h3>Players</h3>
+    <div id="players" class="bars"></div>
+    <p id="sample" class="sample"></p>
+  </aside>
+</main>
+<script src="brief.js"></script>
+<script src="coaching-ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

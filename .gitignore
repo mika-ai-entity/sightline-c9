@@ -1,0 +1,17 @@
+# Licensed GRID hackathon data and anything derived from it must never be committed.
+stl-hackathon-2026-grid-starter/
+data/
+derived/
+*.jsonl
+*.jsonl.zst
+*.zst
+*.parquet
+*.sqlite
+*.duckdb
+
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+assets/maps/
+qa/
