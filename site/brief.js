@@ -100,6 +100,7 @@
   function build(ctx){
     const g=ctx.group;
     if(!g || !ctx.transform) return {cards:[],rounds:g?g.rounds_observed:0};
+    ctx = {...ctx, rounds: g.rounds_observed};
     const match=p=>!ctx.bucket || ctx.bucket==="all" || p[4]===ctx.bucket;
     const utility=[];
     for(const [name,a] of Object.entries(g.abilities || {})){

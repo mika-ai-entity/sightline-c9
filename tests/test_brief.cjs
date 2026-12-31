@@ -30,3 +30,19 @@ test("self-scout changes advice and empty data produces no cards",()=>{
  assert.deepEqual(brief.build({...ctx,group:null}).cards,[]);
  assert.deepEqual(brief.build({...ctx,bucket:"post-plant"}).cards,[]);
 });
+
+test("fewer than 20 observed rounds marks utility and Operator findings as limited",()=>{
+ const g=fixture();
+ g.weapon_kills.operator={kills:8,lines:Array.from({length:8},()=>[.5,.5,.6,.6,"0-20",0,null])};
+ for(const rounds of [19,20]){
+   g.rounds_observed=rounds;
+   for(const self of [false,true]){
+     const b=brief.build({group:g,transform,callouts:[],side:"defender",bucket:"all",self});
+     assert.deepEqual([...new Set(b.cards.map(c=>c.kind))].sort(),["operator","utility"]);
+     for(const c of b.cards){
+       assert.equal(c.limited,rounds<20);
+       if(rounds<20)assert.match(c.action,/too few observations/);
+     }
+   }
+ }
+});
