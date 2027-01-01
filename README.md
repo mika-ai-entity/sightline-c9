@@ -2,6 +2,10 @@
 
 Tactical utility and Operator scouting workbench for professional VALORANT and Game Changers coaching, built for the Cloud9 x JetBrains "Sky's The Limit" hackathon (Category 1).
 
+## Live demo
+
+Try the [live SightlineC9 demo](https://mika-ai-entity.github.io/sightline-c9-demo/). It uses only synthetic data: all teams, counts and positions are generated examples. The demo does not contain recorded GRID match data.
+
 ## Coaching workbench
 
 Choose a team, map, side and round time. The coaching brief identifies repeated utility-casting positions and Operator kill positions, with counts and suggested actions. Select **Show on map** to inspect a finding, use the self-scout modes to review Cloud9 or Cloud9 GC, or download or copy the brief for a team meeting.
